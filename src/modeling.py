@@ -1,38 +1,48 @@
 """
-Common modelling framework: the same preprocessing, class balancing options,
-validation scheme and metrics for every model.
+Common modelling workflow for the ensemble notebooks, aligned with the
+choices of LogisticRegressionModel.ipynb so that all models are comparable:
+
+- same split and same CV: StratifiedKFold(5, shuffle=True, random_state=42)
+- numeric columns: median imputation + StandardScaler
+- categorical columns: one-hot encoding; binary columns: unchanged
+- preprocessing options compared in the grid search:
+    * with / without colesterol_total
+    * class balancing: none / RandomOverSampler / SMOTENC
+- same metrics: macro F1, balanced accuracy, recall of class 2
+
+Pipeline (imbalanced-learn, so that oversampling is applied only to the
+training folds):
+
+    preprocessor_before_sampler -> sampler -> preprocessor_after_sampler -> classifier
+
+SMOTENC creates synthetic patients by interpolating numeric values, so it needs
+the categorical columns still as categories (not one-hot): one-hot encoding is
+therefore applied after the sampler. Every step that learns from the data is
+fitted only on the training folds: no data leakage.
 
 Typical use in a model notebook:
 
-    from src.data import load_train_test
-    from src.modeling import run_grid_search, results_table, save_results
-
     X_train, X_test, y_train, y_test = load_train_test()
     search = run_grid_search(MyClassifier(random_state=SEED),
-                             {"classifier__some_param": [...]},
-                             X_train, y_train)
+                             {"classifier__some_param": [...]}, X_train, y_train)
     results_table(search)
     save_results(search, "My model")
-
-Every step that learns from the data (imputer, scaler, encoders, oversampler)
-is inside the pipeline, so in cross-validation it is fitted only on the
-training folds: no data leakage.
 """
 
 import re
 
 import pandas as pd
-from imblearn.over_sampling import RandomOverSampler
+from imblearn.over_sampling import SMOTENC, RandomOverSampler
 from imblearn.pipeline import Pipeline as ImbPipeline
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
 from sklearn.metrics import make_scorer, recall_score
-from sklearn.model_selection import GridSearchCV, RepeatedStratifiedKFold
+from sklearn.model_selection import GridSearchCV, StratifiedKFold
 from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler
+from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
-from src.data import (ACTIVITY_ORDER, BINARY_COLUMNS, NOMINAL_COLUMNS, ORDINAL_COLUMNS,
-                      ROOT, SEED, numerical_columns)
+from src.data import (BINARY_COLUMNS, ROOT, SEED, TOTAL_CHOLESTEROL,
+                      categorical_columns, numerical_columns)
 
 RESULTS_DIR = ROOT / "outputs" / "results"
 
@@ -49,65 +59,72 @@ REFIT_METRIC = "f1_macro"
 
 # ---------------------------------------------------------------- validation
 def get_cv():
-    """Stratified 5-fold CV repeated 3 times (15 splits), the same for every model.
-
-    Using the same splits for all models makes their fold scores directly
-    comparable (paired), which is needed for the statistical tests.
-    """
-    return RepeatedStratifiedKFold(n_splits=5, n_repeats=3, random_state=SEED)
+    """Stratified 5-fold CV with shuffling and fixed seed (same folds for every model)."""
+    return StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
 
 
 # ---------------------------------------------------------------- preprocessing
-def build_preprocessor(X):
-    """Impute + scale numeric columns, encode categorical ones, keep binary ones."""
+def build_preprocessing_variant(X, include_total_cholesterol=True):
+    """Return (preprocessor_before_sampler, smotenc, preprocessor_after_sampler).
+
+    Column order after the first step: numeric | categorical | binary.
+    """
+    num_cols = numerical_columns(X, include_total_cholesterol)
+    cat_cols = categorical_columns(X)
+    n_num, n_cat, n_bin = len(num_cols), len(cat_cols), len(BINARY_COLUMNS)
+
     numerical = Pipeline([
         ("imputer", SimpleImputer(strategy="median")),
         ("scaler", StandardScaler()),
     ])
-    return ColumnTransformer([
-        ("numerical", numerical, numerical_columns(X)),
-        ("ordinal", OrdinalEncoder(categories=[ACTIVITY_ORDER]), ORDINAL_COLUMNS),
-        ("nominal", OneHotEncoder(handle_unknown="ignore"), NOMINAL_COLUMNS),
+    before = ColumnTransformer([
+        ("numerical", numerical, num_cols),
+        ("categorical", "passthrough", cat_cols),
         ("binary", "passthrough", BINARY_COLUMNS),
     ], remainder="drop")
 
+    # SMOTENC: categorical and binary columns are treated as categories
+    smotenc = SMOTENC(categorical_features=list(range(n_num, n_num + n_cat + n_bin)),
+                      random_state=SEED)
+
+    after = ColumnTransformer([
+        ("numerical", "passthrough", list(range(n_num))),
+        ("categorical", OneHotEncoder(handle_unknown="ignore"), list(range(n_num, n_num + n_cat))),
+        ("binary", "passthrough", list(range(n_num + n_cat, n_num + n_cat + n_bin))),
+    ], remainder="drop")
+    return before, smotenc, after
+
 
 def build_pipeline(classifier, X):
-    """preprocessor -> sampler (optional oversampling) -> classifier."""
+    before, _, after = build_preprocessing_variant(X)
     return ImbPipeline([
-        ("preprocessor", build_preprocessor(X)),
+        ("preprocessor_before_sampler", before),
         ("sampler", "passthrough"),
+        ("preprocessor_after_sampler", after),
         ("classifier", classifier),
     ])
 
 
-# ---------------------------------------------------------------- class balancing
-def build_param_grid(model_grid, supports_class_weight=True):
-    """Combine the model's own hyperparameters with the class balancing options.
-
-    Balancing options:
-      - None: no balancing
-      - class_weight="balanced": errors on minority classes weigh more (only for
-        classifiers that accept class_weight)
-      - RandomOverSampler: duplicates minority-class patients in the training folds
-    class_weight and oversampling are never combined (it would balance twice).
-    """
-    oversampler = RandomOverSampler(random_state=SEED)
-    if supports_class_weight:
-        return [
-            {**model_grid, "sampler": ["passthrough"], "classifier__class_weight": [None, "balanced"]},
-            {**model_grid, "sampler": [oversampler], "classifier__class_weight": [None]},
-        ]
-    return [{**model_grid, "sampler": ["passthrough", oversampler]}]
+def build_param_grid(model_grid, X):
+    """Model hyperparameters x {with, without colesterol_total} x {none, ROS, SMOTENC}."""
+    grid = []
+    for include_tc in (True, False):
+        before, smotenc, after = build_preprocessing_variant(X, include_tc)
+        grid.append({
+            **model_grid,
+            "preprocessor_before_sampler": [before],
+            "preprocessor_after_sampler": [after],
+            "sampler": ["passthrough", RandomOverSampler(random_state=SEED), smotenc],
+        })
+    return grid
 
 
 # ---------------------------------------------------------------- search
-def run_grid_search(classifier, model_grid, X_train, y_train,
-                    supports_class_weight=True, n_jobs=-1, verbose=1):
-    """Grid search over model hyperparameters x balancing options with the common CV."""
+def run_grid_search(classifier, model_grid, X_train, y_train, n_jobs=-1, verbose=1):
+    """Grid search over model hyperparameters x preprocessing options with the common CV."""
     search = GridSearchCV(
         estimator=build_pipeline(classifier, X_train),
-        param_grid=build_param_grid(model_grid, supports_class_weight),
+        param_grid=build_param_grid(model_grid, X_train),
         scoring=SCORING,
         refit=REFIT_METRIC,
         cv=get_cv(),
@@ -118,20 +135,28 @@ def run_grid_search(classifier, model_grid, X_train, y_train,
     return search.fit(X_train, y_train)
 
 
-def _balancing_label(row):
-    if isinstance(row.get("param_sampler"), RandomOverSampler):
+def _features_label(preprocessor):
+    num_cols = preprocessor.transformers[0][2]
+    return "All features" if TOTAL_CHOLESTEROL in num_cols else "Without total cholesterol"
+
+
+def _balancing_label(sampler):
+    if isinstance(sampler, SMOTENC):
+        return "SMOTENC"
+    if isinstance(sampler, RandomOverSampler):
         return "RandomOverSampler"
-    if row.get("param_classifier__class_weight") == "balanced":
-        return "class_weight"
-    return "None"
+    return "No balancing"
 
 
 def results_table(search, sort_by="Macro F1"):
     """Readable table with one row per configuration."""
     res = pd.DataFrame(search.cv_results_)
-    table = pd.DataFrame({"Balancing": res.apply(_balancing_label, axis=1)})
+    table = pd.DataFrame({
+        "Features": res["param_preprocessor_before_sampler"].apply(_features_label),
+        "Balancing": res["param_sampler"].apply(_balancing_label),
+    })
     for col in res.columns:
-        if col.startswith("param_classifier__") and col != "param_classifier__class_weight":
+        if col.startswith("param_classifier__"):
             table[col.replace("param_classifier__", "")] = res[col]
     table["Macro F1"] = res["mean_test_f1_macro"]
     table["Balanced Accuracy"] = res["mean_test_balanced_accuracy"]
@@ -140,6 +165,17 @@ def results_table(search, sort_by="Macro F1"):
     # Train score to check overfitting: a large train-validation gap means overfitting
     table["Train Macro F1"] = res["mean_train_f1_macro"]
     return table.sort_values(by=sort_by, ascending=False).round(4)
+
+
+def best_configuration(search):
+    """Readable description of the configuration selected by REFIT_METRIC."""
+    params = search.best_params_
+    desc = {
+        "Features": _features_label(params["preprocessor_before_sampler"]),
+        "Balancing": _balancing_label(params["sampler"]),
+    }
+    desc.update({k.replace("classifier__", ""): v for k, v in params.items() if k.startswith("classifier__")})
+    return desc
 
 
 def save_results(search, model_name):
@@ -157,10 +193,10 @@ def save_results(search, model_name):
     n_splits = get_cv().get_n_splits()
     folds = pd.DataFrame({
         "model": model_name,
-        "split": range(n_splits),
+        "fold": range(n_splits),
         **{metric: [res[f"split{i}_test_{metric}"][best] for i in range(n_splits)]
            for metric in SCORING},
     })
     folds.to_csv(RESULTS_DIR / f"{slug}_best_folds.csv", index=False)
     print(f"Saved results for '{model_name}' in {RESULTS_DIR.relative_to(ROOT).as_posix()}/")
-    print("Best configuration:", search.best_params_)
+    print("Best configuration:", best_configuration(search))

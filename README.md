@@ -10,9 +10,10 @@ clínicas, analíticas y de estilo de vida se clasifica el riesgo cardiovascular
 |---|---|
 | `EDA.ipynb` | Análisis exploratorio y detección de problemas del dataset |
 | `Dataset_Preprocessing.ipynb` | Limpieza con reglas fijas (se aplica antes de dividir en train/test) |
-| `src/data.py` | Carga de datos, variables excluidas y partición train/test común |
-| `src/modeling.py` | Preprocesamiento, opciones de balanceo, validación cruzada y métricas comunes a todos los modelos |
-| `LogisticRegression.ipynb` | Regresión logística — **plantilla** para el resto de modelos |
+| `LogisticRegressionModel.ipynb` | Regresión logística (modelo base) |
+| `RandomForest.ipynb` | Random Forest (ensamble, *bagging*) |
+| `GradientBoosting.ipynb` | Gradient Boosting (ensamble, *boosting*) |
+| `src/data.py`, `src/modeling.py` | Flujo de trabajo común de los notebooks de ensamble (partición, preprocesamiento, balanceo, validación, métricas y guardado de resultados) |
 | `outputs/` | Resultados generados (tablas del EDA y `results/` con los resultados de cada modelo) |
 | `Evaluaci_n_Continua/` | Enunciado, plantillas de la memoria y dataset (`BackupDataSet.csv` = original sin modificar) |
 
@@ -28,17 +29,21 @@ jupyter lab
 ```
 
 Orden de ejecución de los notebooks: `EDA.ipynb` → `Dataset_Preprocessing.ipynb` → notebooks de los modelos.
-Todas las semillas están fijadas (`SEED = 42` en `src/data.py`), por lo que los resultados son reproducibles.
+Todas las semillas están fijadas (`random_state=42`), por lo que los resultados son reproducibles.
 
-## Cómo añadir un modelo
+## Flujo de trabajo común a todos los modelos
 
-1. Copiar `LogisticRegression.ipynb` con el nombre del nuevo modelo.
-2. En la sección 3 cambiar solo `MODEL_NAME`, el clasificador y `model_grid` (hiperparámetros con el prefijo `classifier__`).
-3. En `run_grid_search` indicar `supports_class_weight=False` si el clasificador no acepta `class_weight`
-   (p. ej. KNN, AdaBoost, XGBoost): en ese caso solo se compara sin balanceo y con `RandomOverSampler`.
-4. Ejecutar el notebook: los resultados se guardan automáticamente en `outputs/results/`.
+Cada notebook de modelo tiene su propia estructura, pero todos siguen las mismas reglas para que los modelos sean comparables:
+1. Misma partición: `train_test_split(test_size=0.2, random_state=42, stratify=y)`.
+2. Misma validación cruzada: `StratifiedKFold(n_splits=5, shuffle=True, random_state=42)`.
+3. Mismas opciones de preprocesamiento comparadas en la búsqueda de hiperparámetros: con o sin `colesterol_total`
+   y balanceo de clases sin balanceo / `RandomOverSampler` / `SMOTENC`.
+4. Mismas métricas: F1 macro, balanced accuracy y recall de la clase 2.
+5. Los resultados por fold de la mejor configuración se guardan en `outputs/results/` para la comparación final.
 
-No hay que modificar el preprocesamiento, la validación ni las métricas: así todos los modelos son comparables.
+En los notebooks de ensamble este flujo está implementado en `src/modeling.py`: para añadir un modelo basta con
+definir el clasificador y su rejilla (`model_grid`, hiperparámetros con el prefijo `classifier__`) y llamar a
+`run_grid_search`, `results_table` y `save_results`.
 
 ## Análisis exploratorio (EDA)
 
@@ -61,17 +66,17 @@ Se identificaron varios problemas:
 - `horas_sueno_diarias` < 3 → 3: valor declarado por el paciente; se corrige el extremo sin perder la información
   de que duerme muy poco.
 
-**Dentro de la pipeline** (`src/modeling.py`, se ajusta solo con los datos de entrenamiento de cada fold, sin *data leakage*):
-- Se excluye `colesterol_total`: es la variable redundante en la inconsistencia LDL + HDL > total y quitarla
-  no cambia los resultados (diferencia < 0,005 en F1 macro).
+**Dentro de la pipeline** (se ajusta solo con los datos de entrenamiento de cada fold, sin *data leakage*):
 - Imputación con la mediana y estandarización de las variables numéricas.
-- `nivel_actividad` con codificación ordinal; `tipo_alimentacion` y `antecedentes_familiares_tipo` con one-hot.
-- Balanceo de clases (50 / 30 / 20 %) comparado como hiperparámetro: sin balanceo, `class_weight="balanced"`
-  o `RandomOverSampler`.
+- One-hot de las variables categóricas; las binarias se dejan tal cual.
+- Con o sin `colesterol_total`, comparado como hiperparámetro: es la variable redundante en la inconsistencia
+  LDL + HDL > total.
+- Balanceo de clases (50 / 30 / 20 %) comparado como hiperparámetro: sin balanceo, `RandomOverSampler` o `SMOTENC`
+  (pacientes sintéticos; las variables categóricas se codifican después del sobremuestreo).
 
 ## Validación y métricas
 
 - Partición estratificada 80/20; el test solo se usa al final con el modelo elegido.
-- Validación cruzada estratificada 5 folds × 3 repeticiones, con las mismas particiones para todos los modelos.
+- Validación cruzada estratificada de 5 folds, con las mismas particiones para todos los modelos.
 - Métricas: F1 macro (usada para elegir la configuración), balanced accuracy y recall de la clase 2 (riesgo alto),
   la más crítica clínicamente porque un falso negativo es un paciente de alto riesgo sin detectar.
