@@ -1,109 +1,109 @@
-Features,Balancing,max_depth,max_features,min_samples_leaf,Macro F1,Balanced Accuracy,Recall Class 2,F1 Std,Train Macro F1
-Without total cholesterol,SMOTENC,10,sqrt,5,0.6369,0.6464,0.7231,0.0192,0.9543
-Without total cholesterol,RandomOverSampler,10,sqrt,5,0.6345,0.6455,0.7314,0.0187,0.9743
-All features,RandomOverSampler,,sqrt,10,0.6344,0.6498,0.7645,0.0173,0.9386
-All features,RandomOverSampler,10,sqrt,5,0.6332,0.6458,0.7369,0.0227,0.9727
-Without total cholesterol,RandomOverSampler,,sqrt,10,0.633,0.6474,0.7535,0.0161,0.9353
-All features,RandomOverSampler,,0.3,5,0.6327,0.6425,0.7229,0.0262,0.9827
-Without total cholesterol,SMOTENC,,sqrt,5,0.6326,0.6413,0.7092,0.0169,0.9707
-All features,SMOTENC,,sqrt,5,0.6307,0.6399,0.7203,0.0124,0.9738
-All features,SMOTENC,10,0.3,5,0.63,0.6382,0.7064,0.0104,0.9556
-Without total cholesterol,RandomOverSampler,,sqrt,20,0.6298,0.6508,0.7866,0.0237,0.8589
-Without total cholesterol,RandomOverSampler,,0.3,10,0.6297,0.6452,0.7561,0.0178,0.9289
-Without total cholesterol,RandomOverSampler,10,sqrt,10,0.6295,0.6441,0.7451,0.0231,0.9325
-All features,RandomOverSampler,10,0.3,5,0.6287,0.64,0.734,0.0159,0.9709
-All features,SMOTENC,,sqrt,10,0.6279,0.6391,0.7314,0.0245,0.907
-Without total cholesterol,RandomOverSampler,,0.3,5,0.6278,0.6381,0.7175,0.015,0.9819
-All features,RandomOverSampler,10,sqrt,10,0.627,0.6433,0.7563,0.0138,0.9306
-All features,SMOTENC,10,sqrt,10,0.6267,0.6381,0.7341,0.015,0.8981
-Without total cholesterol,SMOTENC,,sqrt,10,0.6266,0.6372,0.7204,0.0267,0.9035
-All features,RandomOverSampler,10,sqrt,20,0.6261,0.6452,0.77,0.028,0.8561
-All features,RandomOverSampler,,sqrt,20,0.6259,0.6478,0.7839,0.0318,0.8574
-All features,SMOTENC,10,sqrt,5,0.6254,0.6353,0.7203,0.0216,0.9565
-All features,RandomOverSampler,,sqrt,5,0.6252,0.6365,0.7203,0.0195,0.9842
-All features,RandomOverSampler,10,0.3,10,0.6251,0.6392,0.7479,0.0179,0.928
-Without total cholesterol,RandomOverSampler,10,0.3,10,0.6244,0.6381,0.7423,0.0143,0.9247
-All features,SMOTENC,,0.3,5,0.6241,0.6344,0.7175,0.0139,0.9714
-All features,RandomOverSampler,,0.3,10,0.6238,0.6355,0.7312,0.0186,0.9337
-Without total cholesterol,RandomOverSampler,10,sqrt,20,0.6227,0.6471,0.8004,0.0264,0.859
-Without total cholesterol,RandomOverSampler,,sqrt,5,0.6222,0.634,0.7148,0.0197,0.9835
-All features,RandomOverSampler,,0.3,20,0.6216,0.6411,0.7755,0.0279,0.845
-All features,SMOTENC,,sqrt,20,0.6213,0.6376,0.7591,0.0174,0.8156
-All features,SMOTENC,10,sqrt,20,0.6208,0.6359,0.7536,0.0147,0.8133
-Without total cholesterol,SMOTENC,,0.3,5,0.62,0.6279,0.6925,0.0231,0.9703
-Without total cholesterol,SMOTENC,10,0.3,5,0.6195,0.627,0.6953,0.0189,0.9511
-Without total cholesterol,SMOTENC,10,sqrt,10,0.6184,0.6297,0.7148,0.0273,0.8935
-Without total cholesterol,SMOTENC,,sqrt,20,0.6183,0.633,0.7397,0.0149,0.8152
-Without total cholesterol,RandomOverSampler,5,sqrt,20,0.6182,0.6462,0.8143,0.0281,0.7821
-Without total cholesterol,SMOTENC,10,sqrt,20,0.618,0.6326,0.7342,0.0171,0.8145
-All features,RandomOverSampler,10,0.3,20,0.6178,0.6374,0.7755,0.0332,0.8457
-Without total cholesterol,RandomOverSampler,5,sqrt,10,0.6159,0.6441,0.8088,0.0319,0.799
-Without total cholesterol,RandomOverSampler,10,0.3,5,0.6159,0.6275,0.7119,0.0222,0.9697
-All features,SMOTENC,10,0.3,10,0.6157,0.6264,0.7147,0.0135,0.8922
-All features,RandomOverSampler,5,sqrt,10,0.6143,0.6429,0.8116,0.0302,0.7964
-All features,SMOTENC,,0.3,10,0.6138,0.6257,0.7286,0.0211,0.899
-Without total cholesterol,SMOTENC,5,sqrt,5,0.6127,0.6349,0.7701,0.0153,0.7722
-Without total cholesterol,RandomOverSampler,5,sqrt,5,0.6125,0.6407,0.806,0.032,0.8101
-All features,SMOTENC,,0.3,20,0.6124,0.6239,0.7175,0.0185,0.8071
-Without total cholesterol,SMOTENC,5,sqrt,10,0.6122,0.6352,0.7673,0.0208,0.7607
-Without total cholesterol,RandomOverSampler,,0.3,20,0.6109,0.6307,0.7727,0.0246,0.8415
-Without total cholesterol,RandomOverSampler,10,0.3,20,0.6107,0.6299,0.7644,0.0273,0.8398
-All features,SMOTENC,5,sqrt,5,0.61,0.6302,0.7646,0.0061,0.7746
-All features,RandomOverSampler,5,sqrt,5,0.6097,0.6375,0.8087,0.0266,0.8042
-All features,SMOTENC,10,0.3,20,0.6092,0.6207,0.7147,0.0155,0.8035
-All features,SMOTENC,5,sqrt,10,0.6067,0.6283,0.7728,0.0065,0.7574
-All features,SMOTENC,5,0.3,10,0.6066,0.6245,0.7506,0.012,0.7411
-All features,RandomOverSampler,5,sqrt,20,0.6062,0.6359,0.8088,0.0258,0.7749
-Without total cholesterol,RandomOverSampler,5,0.3,5,0.6041,0.6309,0.8005,0.0298,0.7707
-Without total cholesterol,SMOTENC,5,sqrt,20,0.6033,0.6267,0.7645,0.0125,0.7389
-All features,RandomOverSampler,5,0.3,5,0.6018,0.6302,0.806,0.0291,0.7773
-All features,SMOTENC,5,sqrt,20,0.6018,0.6246,0.7646,0.0085,0.7333
-Without total cholesterol,RandomOverSampler,5,0.3,10,0.6012,0.6286,0.7949,0.0236,0.7605
-Without total cholesterol,SMOTENC,10,0.3,10,0.6006,0.6099,0.6872,0.0124,0.8846
-Without total cholesterol,SMOTENC,,0.3,10,0.6001,0.6094,0.687,0.0195,0.8932
-All features,RandomOverSampler,5,0.3,10,0.5994,0.6258,0.7921,0.0206,0.7716
-Without total cholesterol,SMOTENC,10,0.3,20,0.5981,0.6109,0.7064,0.012,0.7978
-Without total cholesterol,RandomOverSampler,5,0.3,20,0.5971,0.6241,0.7894,0.0301,0.7409
-All features,No balancing,,0.3,10,0.5966,0.5935,0.579,0.0199,0.8819
-All features,No balancing,10,0.3,5,0.5962,0.5934,0.5651,0.0127,0.958
-All features,SMOTENC,5,0.3,20,0.5957,0.6125,0.7341,0.0123,0.7238
-All features,SMOTENC,5,0.3,5,0.5956,0.6124,0.7369,0.0093,0.7515
-Without total cholesterol,No balancing,10,0.3,5,0.5953,0.5943,0.5763,0.0172,0.9581
-All features,RandomOverSampler,5,0.3,20,0.5952,0.6234,0.7976,0.0283,0.752
-Without total cholesterol,SMOTENC,,0.3,20,0.5943,0.607,0.7009,0.0066,0.7991
-All features,No balancing,,0.3,5,0.593,0.5912,0.5705,0.0246,0.9709
-All features,No balancing,,sqrt,5,0.5905,0.5858,0.5514,0.0156,0.9679
-Without total cholesterol,No balancing,,0.3,5,0.5881,0.5842,0.5457,0.0164,0.9705
-Without total cholesterol,No balancing,10,0.3,10,0.588,0.5842,0.5457,0.0082,0.8754
-Without total cholesterol,SMOTENC,5,0.3,5,0.5862,0.6035,0.7201,0.0215,0.7435
-Without total cholesterol,No balancing,,0.3,10,0.5856,0.5822,0.5457,0.018,0.8799
-Without total cholesterol,SMOTENC,5,0.3,20,0.5845,0.6021,0.7175,0.0157,0.7149
-All features,No balancing,10,0.3,10,0.5843,0.5827,0.5512,0.0206,0.8775
-Without total cholesterol,SMOTENC,5,0.3,10,0.5834,0.6006,0.7174,0.0159,0.7335
-All features,No balancing,,sqrt,10,0.5832,0.5824,0.5568,0.0074,0.8722
-All features,No balancing,10,sqrt,5,0.5821,0.5819,0.5596,0.0127,0.9512
-Without total cholesterol,No balancing,,sqrt,5,0.5777,0.5769,0.543,0.0209,0.9626
-Without total cholesterol,No balancing,10,sqrt,10,0.5711,0.569,0.5237,0.0113,0.8581
-Without total cholesterol,No balancing,10,sqrt,5,0.5697,0.5698,0.5347,0.0164,0.9466
-Without total cholesterol,No balancing,,0.3,20,0.5695,0.5684,0.5208,0.0206,0.7594
-All features,No balancing,,0.3,20,0.5692,0.5683,0.5208,0.0227,0.7626
-All features,No balancing,10,sqrt,10,0.5687,0.5663,0.5182,0.0131,0.8705
-Without total cholesterol,No balancing,10,0.3,20,0.5663,0.5659,0.518,0.0199,0.7599
-Without total cholesterol,No balancing,,sqrt,10,0.5626,0.5631,0.5181,0.0241,0.8649
-All features,No balancing,10,0.3,20,0.5623,0.5628,0.5207,0.0199,0.7629
-All features,No balancing,5,0.3,20,0.5435,0.5485,0.5041,0.0171,0.6743
-All features,No balancing,5,0.3,5,0.5425,0.5473,0.5069,0.0137,0.7289
-Without total cholesterol,No balancing,5,0.3,5,0.5418,0.5443,0.4847,0.0154,0.7195
-Without total cholesterol,No balancing,5,0.3,10,0.5398,0.5442,0.4957,0.0125,0.7044
-All features,No balancing,5,0.3,10,0.5387,0.5432,0.4986,0.0201,0.7043
-All features,No balancing,10,sqrt,20,0.5381,0.5439,0.4959,0.0129,0.7357
-All features,No balancing,,sqrt,20,0.5348,0.5412,0.4876,0.0205,0.7317
-Without total cholesterol,No balancing,5,0.3,20,0.533,0.5383,0.4901,0.0245,0.6732
-Without total cholesterol,No balancing,10,sqrt,20,0.53,0.5327,0.4543,0.0254,0.7237
-Without total cholesterol,No balancing,,sqrt,20,0.5298,0.5337,0.4571,0.0223,0.7243
-All features,No balancing,5,sqrt,5,0.5027,0.5119,0.4265,0.0211,0.6939
-All features,No balancing,5,sqrt,20,0.4969,0.5097,0.4321,0.0165,0.6387
-All features,No balancing,5,sqrt,10,0.495,0.5079,0.4349,0.0268,0.6723
-Without total cholesterol,No balancing,5,sqrt,5,0.4863,0.4989,0.3933,0.0188,0.679
-Without total cholesterol,No balancing,5,sqrt,10,0.4844,0.4971,0.3906,0.018,0.6512
-Without total cholesterol,No balancing,5,sqrt,20,0.4763,0.4921,0.3933,0.025,0.6147
+Features,Balancing,max_depth,max_features,min_samples_leaf,Macro F1,Balanced Accuracy,Recall Class 2,F1 Std,Train Macro F1,Recall 2 >= threshold,Selected
+Without total cholesterol,SMOTENC,10,sqrt,5,0.6369,0.6464,0.7231,0.0192,0.9543,False,False
+Without total cholesterol,RandomOverSampler,10,sqrt,5,0.6345,0.6455,0.7314,0.0187,0.9743,False,False
+All features,RandomOverSampler,,sqrt,10,0.6344,0.6498,0.7645,0.0173,0.9386,True,True
+All features,RandomOverSampler,10,sqrt,5,0.6332,0.6458,0.7369,0.0227,0.9727,False,False
+Without total cholesterol,RandomOverSampler,,sqrt,10,0.633,0.6474,0.7535,0.0161,0.9353,True,False
+All features,RandomOverSampler,,0.3,5,0.6327,0.6425,0.7229,0.0262,0.9827,False,False
+Without total cholesterol,SMOTENC,,sqrt,5,0.6326,0.6413,0.7092,0.0169,0.9707,False,False
+All features,SMOTENC,,sqrt,5,0.6307,0.6399,0.7203,0.0124,0.9738,False,False
+All features,SMOTENC,10,0.3,5,0.63,0.6382,0.7064,0.0104,0.9556,False,False
+Without total cholesterol,RandomOverSampler,,sqrt,20,0.6298,0.6508,0.7866,0.0237,0.8589,True,False
+Without total cholesterol,RandomOverSampler,,0.3,10,0.6297,0.6452,0.7561,0.0178,0.9289,True,False
+Without total cholesterol,RandomOverSampler,10,sqrt,10,0.6295,0.6441,0.7451,0.0231,0.9325,False,False
+All features,RandomOverSampler,10,0.3,5,0.6287,0.64,0.734,0.0159,0.9709,False,False
+All features,SMOTENC,,sqrt,10,0.6279,0.6391,0.7314,0.0245,0.907,False,False
+Without total cholesterol,RandomOverSampler,,0.3,5,0.6278,0.6381,0.7175,0.015,0.9819,False,False
+All features,RandomOverSampler,10,sqrt,10,0.627,0.6433,0.7563,0.0138,0.9306,True,False
+All features,SMOTENC,10,sqrt,10,0.6267,0.6381,0.7341,0.015,0.8981,False,False
+Without total cholesterol,SMOTENC,,sqrt,10,0.6266,0.6372,0.7204,0.0267,0.9035,False,False
+All features,RandomOverSampler,10,sqrt,20,0.6261,0.6452,0.77,0.028,0.8561,True,False
+All features,RandomOverSampler,,sqrt,20,0.6259,0.6478,0.7839,0.0318,0.8574,True,False
+All features,SMOTENC,10,sqrt,5,0.6254,0.6353,0.7203,0.0216,0.9565,False,False
+All features,RandomOverSampler,,sqrt,5,0.6252,0.6365,0.7203,0.0195,0.9842,False,False
+All features,RandomOverSampler,10,0.3,10,0.6251,0.6392,0.7479,0.0179,0.928,False,False
+Without total cholesterol,RandomOverSampler,10,0.3,10,0.6244,0.6381,0.7423,0.0143,0.9247,False,False
+All features,SMOTENC,,0.3,5,0.6241,0.6344,0.7175,0.0139,0.9714,False,False
+All features,RandomOverSampler,,0.3,10,0.6238,0.6355,0.7312,0.0186,0.9337,False,False
+Without total cholesterol,RandomOverSampler,10,sqrt,20,0.6227,0.6471,0.8004,0.0264,0.859,True,False
+Without total cholesterol,RandomOverSampler,,sqrt,5,0.6222,0.634,0.7148,0.0197,0.9835,False,False
+All features,RandomOverSampler,,0.3,20,0.6216,0.6411,0.7755,0.0279,0.845,True,False
+All features,SMOTENC,,sqrt,20,0.6213,0.6376,0.7591,0.0174,0.8156,True,False
+All features,SMOTENC,10,sqrt,20,0.6208,0.6359,0.7536,0.0147,0.8133,True,False
+Without total cholesterol,SMOTENC,,0.3,5,0.62,0.6279,0.6925,0.0231,0.9703,False,False
+Without total cholesterol,SMOTENC,10,0.3,5,0.6195,0.627,0.6953,0.0189,0.9511,False,False
+Without total cholesterol,SMOTENC,10,sqrt,10,0.6184,0.6297,0.7148,0.0273,0.8935,False,False
+Without total cholesterol,SMOTENC,,sqrt,20,0.6183,0.633,0.7397,0.0149,0.8152,False,False
+Without total cholesterol,RandomOverSampler,5,sqrt,20,0.6182,0.6462,0.8143,0.0281,0.7821,True,False
+Without total cholesterol,SMOTENC,10,sqrt,20,0.618,0.6326,0.7342,0.0171,0.8145,False,False
+All features,RandomOverSampler,10,0.3,20,0.6178,0.6374,0.7755,0.0332,0.8457,True,False
+Without total cholesterol,RandomOverSampler,5,sqrt,10,0.6159,0.6441,0.8088,0.0319,0.799,True,False
+Without total cholesterol,RandomOverSampler,10,0.3,5,0.6159,0.6275,0.7119,0.0222,0.9697,False,False
+All features,SMOTENC,10,0.3,10,0.6157,0.6264,0.7147,0.0135,0.8922,False,False
+All features,RandomOverSampler,5,sqrt,10,0.6143,0.6429,0.8116,0.0302,0.7964,True,False
+All features,SMOTENC,,0.3,10,0.6138,0.6257,0.7286,0.0211,0.899,False,False
+Without total cholesterol,SMOTENC,5,sqrt,5,0.6127,0.6349,0.7701,0.0153,0.7722,True,False
+Without total cholesterol,RandomOverSampler,5,sqrt,5,0.6125,0.6407,0.806,0.032,0.8101,True,False
+All features,SMOTENC,,0.3,20,0.6124,0.6239,0.7175,0.0185,0.8071,False,False
+Without total cholesterol,SMOTENC,5,sqrt,10,0.6122,0.6352,0.7673,0.0208,0.7607,True,False
+Without total cholesterol,RandomOverSampler,,0.3,20,0.6109,0.6307,0.7727,0.0246,0.8415,True,False
+Without total cholesterol,RandomOverSampler,10,0.3,20,0.6107,0.6299,0.7644,0.0273,0.8398,True,False
+All features,SMOTENC,5,sqrt,5,0.61,0.6302,0.7646,0.0061,0.7746,True,False
+All features,RandomOverSampler,5,sqrt,5,0.6097,0.6375,0.8087,0.0266,0.8042,True,False
+All features,SMOTENC,10,0.3,20,0.6092,0.6207,0.7147,0.0155,0.8035,False,False
+All features,SMOTENC,5,sqrt,10,0.6067,0.6283,0.7728,0.0065,0.7574,True,False
+All features,SMOTENC,5,0.3,10,0.6066,0.6245,0.7506,0.012,0.7411,True,False
+All features,RandomOverSampler,5,sqrt,20,0.6062,0.6359,0.8088,0.0258,0.7749,True,False
+Without total cholesterol,RandomOverSampler,5,0.3,5,0.6041,0.6309,0.8005,0.0298,0.7707,True,False
+Without total cholesterol,SMOTENC,5,sqrt,20,0.6033,0.6267,0.7645,0.0125,0.7389,True,False
+All features,RandomOverSampler,5,0.3,5,0.6018,0.6302,0.806,0.0291,0.7773,True,False
+All features,SMOTENC,5,sqrt,20,0.6018,0.6246,0.7646,0.0085,0.7333,True,False
+Without total cholesterol,RandomOverSampler,5,0.3,10,0.6012,0.6286,0.7949,0.0236,0.7605,True,False
+Without total cholesterol,SMOTENC,10,0.3,10,0.6006,0.6099,0.6872,0.0124,0.8846,False,False
+Without total cholesterol,SMOTENC,,0.3,10,0.6001,0.6094,0.687,0.0195,0.8932,False,False
+All features,RandomOverSampler,5,0.3,10,0.5994,0.6258,0.7921,0.0206,0.7716,True,False
+Without total cholesterol,SMOTENC,10,0.3,20,0.5981,0.6109,0.7064,0.012,0.7978,False,False
+Without total cholesterol,RandomOverSampler,5,0.3,20,0.5971,0.6241,0.7894,0.0301,0.7409,True,False
+All features,No balancing,,0.3,10,0.5966,0.5935,0.579,0.0199,0.8819,False,False
+All features,No balancing,10,0.3,5,0.5962,0.5934,0.5651,0.0127,0.958,False,False
+All features,SMOTENC,5,0.3,20,0.5957,0.6125,0.7341,0.0123,0.7238,False,False
+All features,SMOTENC,5,0.3,5,0.5956,0.6124,0.7369,0.0093,0.7515,False,False
+Without total cholesterol,No balancing,10,0.3,5,0.5953,0.5943,0.5763,0.0172,0.9581,False,False
+All features,RandomOverSampler,5,0.3,20,0.5952,0.6234,0.7976,0.0283,0.752,True,False
+Without total cholesterol,SMOTENC,,0.3,20,0.5943,0.607,0.7009,0.0066,0.7991,False,False
+All features,No balancing,,0.3,5,0.593,0.5912,0.5705,0.0246,0.9709,False,False
+All features,No balancing,,sqrt,5,0.5905,0.5858,0.5514,0.0156,0.9679,False,False
+Without total cholesterol,No balancing,,0.3,5,0.5881,0.5842,0.5457,0.0164,0.9705,False,False
+Without total cholesterol,No balancing,10,0.3,10,0.588,0.5842,0.5457,0.0082,0.8754,False,False
+Without total cholesterol,SMOTENC,5,0.3,5,0.5862,0.6035,0.7201,0.0215,0.7435,False,False
+Without total cholesterol,No balancing,,0.3,10,0.5856,0.5822,0.5457,0.018,0.8799,False,False
+Without total cholesterol,SMOTENC,5,0.3,20,0.5845,0.6021,0.7175,0.0157,0.7149,False,False
+All features,No balancing,10,0.3,10,0.5843,0.5827,0.5512,0.0206,0.8775,False,False
+Without total cholesterol,SMOTENC,5,0.3,10,0.5834,0.6006,0.7174,0.0159,0.7335,False,False
+All features,No balancing,,sqrt,10,0.5832,0.5824,0.5568,0.0074,0.8722,False,False
+All features,No balancing,10,sqrt,5,0.5821,0.5819,0.5596,0.0127,0.9512,False,False
+Without total cholesterol,No balancing,,sqrt,5,0.5777,0.5769,0.543,0.0209,0.9626,False,False
+Without total cholesterol,No balancing,10,sqrt,10,0.5711,0.569,0.5237,0.0113,0.8581,False,False
+Without total cholesterol,No balancing,10,sqrt,5,0.5697,0.5698,0.5347,0.0164,0.9466,False,False
+Without total cholesterol,No balancing,,0.3,20,0.5695,0.5684,0.5208,0.0206,0.7594,False,False
+All features,No balancing,,0.3,20,0.5692,0.5683,0.5208,0.0227,0.7626,False,False
+All features,No balancing,10,sqrt,10,0.5687,0.5663,0.5182,0.0131,0.8705,False,False
+Without total cholesterol,No balancing,10,0.3,20,0.5663,0.5659,0.518,0.0199,0.7599,False,False
+Without total cholesterol,No balancing,,sqrt,10,0.5626,0.5631,0.5181,0.0241,0.8649,False,False
+All features,No balancing,10,0.3,20,0.5623,0.5628,0.5207,0.0199,0.7629,False,False
+All features,No balancing,5,0.3,20,0.5435,0.5485,0.5041,0.0171,0.6743,False,False
+All features,No balancing,5,0.3,5,0.5425,0.5473,0.5069,0.0137,0.7289,False,False
+Without total cholesterol,No balancing,5,0.3,5,0.5418,0.5443,0.4847,0.0154,0.7195,False,False
+Without total cholesterol,No balancing,5,0.3,10,0.5398,0.5442,0.4957,0.0125,0.7044,False,False
+All features,No balancing,5,0.3,10,0.5387,0.5432,0.4986,0.0201,0.7043,False,False
+All features,No balancing,10,sqrt,20,0.5381,0.5439,0.4959,0.0129,0.7357,False,False
+All features,No balancing,,sqrt,20,0.5348,0.5412,0.4876,0.0205,0.7317,False,False
+Without total cholesterol,No balancing,5,0.3,20,0.533,0.5383,0.4901,0.0245,0.6732,False,False
+Without total cholesterol,No balancing,10,sqrt,20,0.53,0.5327,0.4543,0.0254,0.7237,False,False
+Without total cholesterol,No balancing,,sqrt,20,0.5298,0.5337,0.4571,0.0223,0.7243,False,False
+All features,No balancing,5,sqrt,5,0.5027,0.5119,0.4265,0.0211,0.6939,False,False
+All features,No balancing,5,sqrt,20,0.4969,0.5097,0.4321,0.0165,0.6387,False,False
+All features,No balancing,5,sqrt,10,0.495,0.5079,0.4349,0.0268,0.6723,False,False
+Without total cholesterol,No balancing,5,sqrt,5,0.4863,0.4989,0.3933,0.0188,0.679,False,False
+Without total cholesterol,No balancing,5,sqrt,10,0.4844,0.4971,0.3906,0.018,0.6512,False,False
+Without total cholesterol,No balancing,5,sqrt,20,0.4763,0.4921,0.3933,0.025,0.6147,False,False

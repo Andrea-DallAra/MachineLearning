@@ -9,12 +9,16 @@ clínicas, analíticas y de estilo de vida se clasifica el riesgo cardiovascular
 | Fichero / carpeta | Contenido |
 |---|---|
 | `EDA.ipynb` | Análisis exploratorio y detección de problemas del dataset |
-| `Dataset_Preprocessing.ipynb` | Limpieza con reglas fijas (se aplica antes de dividir en train/test) |
+| `Dataset_Preprocessing.ipynb` | Limpieza con reglas fijas (se aplica antes de dividir en train/test): lee `BackupDataSet.csv` y genera `enfermedad_cardiovascular.csv` |
 | `LogisticRegressionModel.ipynb` | Regresión logística (modelo base) |
+| `KNNModel.ipynb` | K vecinos más cercanos (modelo base) |
 | `RandomForest.ipynb` | Random Forest (ensamble, *bagging*) |
 | `GradientBoosting.ipynb` | Gradient Boosting (ensamble, *boosting*) |
+| `XGBoost.ipynb` | XGBoost (ensamble, *boosting*) |
+| `Comparacion_Modelos.ipynb` | Comparación de los cinco modelos, test de Friedman + Nemenyi, elección del modelo final y evaluación única en test |
 | `src/data.py`, `src/modeling.py` | Flujo de trabajo común de los notebooks de ensamble (partición, preprocesamiento, balanceo, validación, métricas y guardado de resultados) |
-| `outputs/` | Resultados generados (tablas del EDA y `results/` con los resultados de cada modelo) |
+| `src/selection.py` | `save_selected_model`: aplica el criterio de selección y guarda resultados por fold y modelo entrenado en los notebooks con su propia búsqueda (regresión logística, KNN) |
+| `outputs/` | Resultados generados: tablas del EDA, `results/` (resultados de cada modelo) y `models/` (modelos entrenados; no se suben a GitHub, se regeneran ejecutando los notebooks) |
 | `Evaluaci_n_Continua/` | Enunciado, plantillas de la memoria y dataset (`BackupDataSet.csv` = original sin modificar) |
 
 ## Cómo reproducir el proyecto
@@ -28,7 +32,7 @@ pip install -r requirements.txt
 jupyter lab
 ```
 
-Orden de ejecución de los notebooks: `EDA.ipynb` → `Dataset_Preprocessing.ipynb` → notebooks de los modelos.
+Orden de ejecución de los notebooks: `EDA.ipynb` → `Dataset_Preprocessing.ipynb` → notebooks de los modelos → `Comparacion_Modelos.ipynb`.
 Todas las semillas están fijadas (`random_state=42`), por lo que los resultados son reproducibles.
 
 ## Flujo de trabajo común a todos los modelos
@@ -39,7 +43,9 @@ Cada notebook de modelo tiene su propia estructura, pero todos siguen las mismas
 3. Mismas opciones de preprocesamiento comparadas en la búsqueda de hiperparámetros: con o sin `colesterol_total`
    y balanceo de clases sin balanceo / `RandomOverSampler` / `SMOTENC`.
 4. Mismas métricas: F1 macro, balanced accuracy y recall de la clase 2.
-5. Los resultados por fold de la mejor configuración se guardan en `outputs/results/` para la comparación final.
+5. Mismo criterio de selección: entre las configuraciones con recall de la clase 2 ≥ 0,75, la de mayor F1 macro.
+6. Los resultados por fold de la configuración elegida se guardan en `outputs/results/<modelo>_best_folds.csv`
+   y el modelo entrenado en `outputs/models/<modelo>.joblib`, para la comparación final.
 
 En los notebooks de ensamble este flujo está implementado en `src/modeling.py`: para añadir un modelo basta con
 definir el clasificador y su rejilla (`model_grid`, hiperparámetros con el prefijo `classifier__`) y llamar a
@@ -65,6 +71,9 @@ Se identificaron varios problemas:
 - `frecuencia_ejercicio_semanal` > 7 → 7: casi todos justo por encima del límite de días de una semana.
 - `horas_sueno_diarias` < 3 → 3: valor declarado por el paciente; se corrige el extremo sin perder la información
   de que duerme muy poco.
+- `presion_diastolica` ≥ `presion_sistolica` (44 pacientes) → ambas a NaN: es imposible y no se puede saber cuál de
+  los dos valores es el erróneo.
+- El único paciente con `anos_fumador` > `edad` era un menor de edad y ya queda eliminado.
 
 **Dentro de la pipeline** (se ajusta solo con los datos de entrenamiento de cada fold, sin *data leakage*):
 - Imputación con la mediana y estandarización de las variables numéricas.
@@ -78,5 +87,9 @@ Se identificaron varios problemas:
 
 - Partición estratificada 80/20; el test solo se usa al final con el modelo elegido.
 - Validación cruzada estratificada de 5 folds, con las mismas particiones para todos los modelos.
-- Métricas: F1 macro (usada para elegir la configuración), balanced accuracy y recall de la clase 2 (riesgo alto),
-  la más crítica clínicamente porque un falso negativo es un paciente de alto riesgo sin detectar.
+- Métricas: F1 macro, balanced accuracy y recall de la clase 2 (riesgo alto), la más crítica clínicamente porque un
+  falso negativo es un paciente de alto riesgo sin detectar.
+- Criterio de selección, dentro de cada modelo y entre modelos: entre las configuraciones que detectan al menos el 75 %
+  de los pacientes de riesgo alto (recall de la clase 2 ≥ 0,75), la de mayor F1 macro.
+- Comparación final: test de Friedman sobre las puntuaciones por fold y post-hoc de Nemenyi; el modelo elegido se
+  evalúa una sola vez en el conjunto de test.

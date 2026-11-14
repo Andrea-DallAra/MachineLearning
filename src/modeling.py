@@ -9,6 +9,8 @@ choices of LogisticRegressionModel.ipynb so that all models are comparable:
     * with / without colesterol_total
     * class balancing: none / RandomOverSampler / SMOTENC
 - same metrics: macro F1, balanced accuracy, recall of class 2
+- same selection criterion: the best macro F1 among the configurations whose
+  recall of class 2 (high risk) is at least CLINICAL_RECALL_THRESHOLD
 
 Pipeline (imbalanced-learn, so that oversampling is applied only to the
 training folds):
@@ -31,6 +33,8 @@ Typical use in a model notebook:
 
 import re
 
+import joblib
+import numpy as np
 import pandas as pd
 from imblearn.over_sampling import SMOTENC, RandomOverSampler
 from imblearn.pipeline import Pipeline as ImbPipeline
@@ -45,6 +49,7 @@ from src.data import (BINARY_COLUMNS, ROOT, SEED, TOTAL_CHOLESTEROL,
                       categorical_columns, numerical_columns)
 
 RESULTS_DIR = ROOT / "outputs" / "results"
+MODELS_DIR = ROOT / "outputs" / "models"
 
 # ---------------------------------------------------------------- metrics
 SCORING = {
@@ -53,8 +58,25 @@ SCORING = {
     # Recall of class 2 (high risk): share of high-risk patients that are detected
     "recall_class_2": make_scorer(recall_score, labels=[2], average="macro", zero_division=0),
 }
-# Metric used to pick the configuration that is refitted at the end of the search
-REFIT_METRIC = "f1_macro"
+# ---------------------------------------------------------------- selection criterion
+# A configuration is clinically acceptable if it detects at least 75% of the
+# high-risk patients. Among the acceptable ones, the best macro F1 is chosen.
+CLINICAL_RECALL_THRESHOLD = 0.75
+
+
+def select_configuration(cv_results):
+    """Index of the chosen configuration (used as GridSearchCV refit).
+
+    Best mean macro F1 among the configurations with mean recall of class 2
+    >= CLINICAL_RECALL_THRESHOLD; if none reaches it, the one with the highest
+    recall of class 2.
+    """
+    f1 = np.asarray(cv_results["mean_test_f1_macro"])
+    recall2 = np.asarray(cv_results["mean_test_recall_class_2"])
+    acceptable = np.flatnonzero(recall2 >= CLINICAL_RECALL_THRESHOLD)
+    if acceptable.size == 0:
+        return int(np.argmax(recall2))
+    return int(acceptable[np.argmax(f1[acceptable])])
 
 
 # ---------------------------------------------------------------- validation
@@ -126,7 +148,7 @@ def run_grid_search(classifier, model_grid, X_train, y_train, n_jobs=-1, verbose
         estimator=build_pipeline(classifier, X_train),
         param_grid=build_param_grid(model_grid, X_train),
         scoring=SCORING,
-        refit=REFIT_METRIC,
+        refit=select_configuration,
         cv=get_cv(),
         n_jobs=n_jobs,
         verbose=verbose,
@@ -164,24 +186,36 @@ def results_table(search, sort_by="Macro F1"):
     table["F1 Std"] = res["std_test_f1_macro"]
     # Train score to check overfitting: a large train-validation gap means overfitting
     table["Train Macro F1"] = res["mean_train_f1_macro"]
+    table["Recall 2 >= threshold"] = res["mean_test_recall_class_2"] >= CLINICAL_RECALL_THRESHOLD
+    table["Selected"] = table.index == select_configuration(search.cv_results_)
     return table.sort_values(by=sort_by, ascending=False).round(4)
 
 
 def best_configuration(search):
-    """Readable description of the configuration selected by REFIT_METRIC."""
+    """Readable description of the configuration selected by select_configuration."""
     params = search.best_params_
     desc = {
         "Features": _features_label(params["preprocessor_before_sampler"]),
         "Balancing": _balancing_label(params["sampler"]),
     }
     desc.update({k.replace("classifier__", ""): v for k, v in params.items() if k.startswith("classifier__")})
+    res, i = search.cv_results_, search.best_index_
+    desc.update({
+        "Macro F1": round(float(res["mean_test_f1_macro"][i]), 4),
+        "Balanced Accuracy": round(float(res["mean_test_balanced_accuracy"][i]), 4),
+        "Recall Class 2": round(float(res["mean_test_recall_class_2"][i]), 4),
+    })
     return desc
 
 
 def save_results(search, model_name):
-    """Save the results table and the fold scores of the best configuration.
+    """Save the results table, the fold scores of the selected configuration and
+    the selected model refitted on the whole training set.
 
-    Files go to outputs/results/ and are used by the final model comparison.
+    outputs/results/<model>_cv_results.csv  - one row per configuration
+    outputs/results/<model>_best_folds.csv  - fold scores of the selected configuration
+    outputs/models/<model>.joblib           - fitted pipeline, for the final test evaluation
+    These files are used by the final model comparison.
     """
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     slug = re.sub(r"[^a-z0-9]+", "_", model_name.lower()).strip("_")
@@ -198,5 +232,8 @@ def save_results(search, model_name):
            for metric in SCORING},
     })
     folds.to_csv(RESULTS_DIR / f"{slug}_best_folds.csv", index=False)
+
+    MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    joblib.dump(search.best_estimator_, MODELS_DIR / f"{slug}.joblib")
     print(f"Saved results for '{model_name}' in {RESULTS_DIR.relative_to(ROOT).as_posix()}/")
-    print("Best configuration:", best_configuration(search))
+    print("Selected configuration:", best_configuration(search))
