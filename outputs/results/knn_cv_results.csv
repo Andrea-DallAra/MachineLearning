@@ -1,17 +1,57 @@
 Features,Balancing,n_neighbors,weights,Macro F1,Balanced Accuracy,Recall Class 2,F1 Std,Train Macro F1,Recall 2 >= threshold,Selected
+Without total cholesterol,SMOTENC,51,uniform,0.5392,0.5776,0.7672,0.0281,0.583,True,True
+Without total cholesterol,SMOTENC,21,uniform,0.5325,0.56,0.7119,0.0241,0.6336,False,False
+Without total cholesterol,SMOTENC,31,uniform,0.531,0.5635,0.734,0.025,0.6092,False,False
+Without total cholesterol,SMOTENC,51,distance,0.5294,0.5696,0.77,0.0264,1.0,True,False
+Without total cholesterol,SMOTENC,101,uniform,0.5264,0.5722,0.8005,0.0251,0.552,True,False
+Without total cholesterol,SMOTENC,201,uniform,0.5257,0.5801,0.8256,0.026,0.5333,True,False
+Without total cholesterol,SMOTENC,21,distance,0.5255,0.5569,0.7258,0.0177,1.0,False,False
+Without total cholesterol,SMOTENC,201,distance,0.5248,0.5791,0.8256,0.0282,1.0,True,False
+Without total cholesterol,SMOTENC,75,uniform,0.5245,0.5655,0.7645,0.0219,0.5633,True,False
+Without total cholesterol,SMOTENC,101,distance,0.5236,0.5704,0.8033,0.0251,1.0,True,False
+Without total cholesterol,SMOTENC,31,distance,0.5233,0.5575,0.7368,0.0236,1.0,False,False
+Without total cholesterol,SMOTENC,75,distance,0.5207,0.5625,0.7673,0.0256,1.0,True,False
+All features,SMOTENC,21,uniform,0.5204,0.5476,0.6896,0.0161,0.6278,False,False
 All features,SMOTENC,11,uniform,0.5199,0.5418,0.6759,0.0174,0.6786,False,False
-All features,SMOTENC,11,distance,0.5145,0.5414,0.6925,0.012,1.0,False,True
+All features,SMOTENC,151,uniform,0.5182,0.5767,0.8116,0.0245,0.5228,True,False
+All features,SMOTENC,31,uniform,0.5172,0.5533,0.7256,0.0164,0.5985,False,False
+All features,SMOTENC,51,uniform,0.5161,0.5596,0.7646,0.0204,0.5729,True,False
+Without total cholesterol,SMOTENC,401,distance,0.5159,0.5772,0.8477,0.0225,1.0,True,False
+All features,SMOTENC,151,distance,0.5158,0.5758,0.8172,0.024,1.0,True,False
+All features,SMOTENC,21,distance,0.5154,0.5462,0.7035,0.0143,1.0,False,False
+All features,SMOTENC,11,distance,0.5145,0.5414,0.6925,0.012,1.0,False,False
+All features,SMOTENC,75,uniform,0.5142,0.5634,0.7811,0.0223,0.5506,True,False
+Without total cholesterol,SMOTENC,301,distance,0.5137,0.5748,0.8532,0.0321,1.0,True,False
+Without total cholesterol,SMOTENC,401,uniform,0.5134,0.5748,0.8477,0.0232,0.5169,True,False
 Without total cholesterol,SMOTENC,11,uniform,0.5133,0.5307,0.6371,0.0064,0.6859,False,False
+Without total cholesterol,SMOTENC,151,distance,0.5122,0.5649,0.8172,0.0257,1.0,True,False
 Without total cholesterol,SMOTENC,11,distance,0.512,0.5345,0.6621,0.0075,1.0,False,False
+All features,SMOTENC,31,distance,0.5114,0.5511,0.7395,0.0125,1.0,False,False
+Without total cholesterol,SMOTENC,151,uniform,0.5112,0.5643,0.8199,0.0263,0.5385,True,False
+All features,SMOTENC,75,distance,0.5099,0.5606,0.7839,0.0241,1.0,True,False
+All features,SMOTENC,51,distance,0.5095,0.5553,0.7702,0.0232,1.0,True,False
+All features,SMOTENC,101,uniform,0.5083,0.5628,0.8006,0.0375,0.5364,True,False
+Without total cholesterol,SMOTENC,601,distance,0.507,0.5734,0.8561,0.0233,1.0,True,False
 Without total cholesterol,SMOTENC,7,uniform,0.5065,0.5205,0.5984,0.01,0.7272,False,False
 All features,SMOTENC,7,uniform,0.5063,0.5214,0.5983,0.0254,0.7153,False,False
+Without total cholesterol,SMOTENC,301,uniform,0.5057,0.5682,0.8476,0.034,0.5202,True,False
 Without total cholesterol,SMOTENC,7,distance,0.5034,0.5217,0.6178,0.0104,1.0,False,False
+All features,SMOTENC,101,distance,0.5034,0.5595,0.8061,0.0365,1.0,True,False
 Without total cholesterol,SMOTENC,5,distance,0.501,0.518,0.6068,0.0104,1.0,False,False
+Without total cholesterol,SMOTENC,601,uniform,0.5003,0.5667,0.8505,0.0267,0.5078,True,False
 Without total cholesterol,SMOTENC,5,uniform,0.4997,0.5097,0.5736,0.0086,0.7734,False,False
+All features,SMOTENC,301,distance,0.4982,0.569,0.8449,0.029,1.0,True,False
 All features,SMOTENC,7,distance,0.4977,0.5179,0.6261,0.014,1.0,False,False
+All features,SMOTENC,301,uniform,0.4964,0.5679,0.8422,0.0277,0.4965,True,False
+All features,SMOTENC,201,distance,0.4957,0.5613,0.8172,0.0262,1.0,True,False
+All features,SMOTENC,201,uniform,0.4957,0.5608,0.8144,0.0256,0.5129,True,False
 All features,SMOTENC,5,uniform,0.4956,0.5042,0.5484,0.0146,0.7553,False,False
 Without total cholesterol,SMOTENC,3,distance,0.4892,0.5009,0.5596,0.0235,1.0,False,False
 Without total cholesterol,SMOTENC,3,uniform,0.4879,0.4958,0.5374,0.025,0.8348,False,False
 All features,SMOTENC,5,distance,0.4861,0.5028,0.59,0.0145,1.0,False,False
+All features,SMOTENC,401,distance,0.4839,0.5573,0.8449,0.0228,1.0,True,False
 All features,SMOTENC,3,uniform,0.483,0.4941,0.5651,0.009,0.8282,False,False
+All features,SMOTENC,401,uniform,0.4812,0.555,0.8422,0.0241,0.4915,True,False
 All features,SMOTENC,3,distance,0.4808,0.4955,0.5762,0.0104,1.0,False,False
+All features,SMOTENC,601,distance,0.4701,0.5471,0.8505,0.0243,1.0,True,False
+All features,SMOTENC,601,uniform,0.4648,0.5417,0.8367,0.0262,0.483,True,False
