@@ -51,6 +51,24 @@ En los notebooks de ensamble este flujo está implementado en `src/modeling.py`:
 definir el clasificador y su rejilla (`model_grid`, hiperparámetros con el prefijo `classifier__`) y llamar a
 `run_grid_search`, `results_table` y `save_results`.
 
+## Resultados
+
+Validación cruzada estratificada de 5 folds (configuración elegida de cada modelo con el criterio común):
+
+| Modelo | Configuración elegida | F1 macro | Balanced accuracy | Recall clase 2 |
+| --- | --- | --- | --- | --- |
+| **Regresión logística** | Todas las variables, SMOTENC, C = 10 | **0,645** | 0,658 | 0,754 |
+| XGBoost | Todas las variables, RandomOverSampler, learning rate 0,03, profundidad 3, 300 árboles | 0,643 | 0,657 | 0,765 |
+| Gradient Boosting | Todas las variables, RandomOverSampler, learning rate 0,03, 300 árboles de 3 hojas | 0,641 | 0,659 | 0,770 |
+| Random Forest | Todas las variables, RandomOverSampler, árboles completos, hojas de ≥ 10 pacientes | 0,634 | 0,650 | 0,765 |
+| KNN | Sin colesterol total, RandomOverSampler, k = 401 | 0,596 | 0,620 | 0,759 |
+
+- Test de Friedman sobre el F1 macro: p = 0,013; el post-hoc de Nemenyi solo separa la regresión logística de KNN.
+  Los cuatro primeros modelos son estadísticamente equivalentes.
+- **Modelo final: regresión logística.** En el conjunto de test (usado una sola vez): F1 macro 0,646,
+  balanced accuracy 0,661, recall de la clase 2 0,744, muy cerca de la validación cruzada.
+- Detalles y conclusiones en `Comparacion_Modelos.ipynb`.
+
 ## Análisis exploratorio (EDA)
 
 Se identificaron varios problemas:
