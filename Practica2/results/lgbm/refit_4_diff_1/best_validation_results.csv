@@ -1,0 +1,7 @@
+levels,lags,lags_label,params,masked_mae,masked_rmse,masked_mase,learning_rate,min_child_samples,n_estimators,num_leaves,configuration
+['demanda_real'],[ 1  2  3  4  5  6  7  8  9 10 11 12 13 14],[ 1  2  3  4  5  6  7  8  9 10 11 12 13 14],"{'learning_rate': 0.1, 'min_child_samples': 10, 'n_estimators': 200, 'num_leaves': 31}",889.0421310566885,1222.5877932760532,0.7138103111999705,0.1,10.0,200.0,31.0,D4b
+['demanda_real'],[1 2 3 4 5 6 7],[1 2 3 4 5 6 7],"{'learning_rate': 0.1, 'min_child_samples': 20, 'n_estimators': 200, 'num_leaves': 7}",951.0762745523161,1287.079911627281,0.7636174122661562,0.1,20.0,200.0,7.0,D4a
+['demanda_real'],[1 2 3 4 5 6 7],[1 2 3 4 5 6 7],"{'learning_rate': 0.05, 'min_child_samples': 20, 'n_estimators': 100, 'num_leaves': 15}",1022.5071486389953,1417.926471854007,0.8209691312454305,0.05,20.0,100.0,15.0,D0
+['demanda_real'],[ 1  2  3  4  5  6  7  8  9 10 11 12 13 14],[ 1  2  3  4  5  6  7  8  9 10 11 12 13 14],"{'learning_rate': 0.05, 'min_child_samples': 10, 'n_estimators': 100, 'num_leaves': 31}",1069.619182421628,1476.406238596694,0.8587952975438421,0.05,10.0,100.0,31.0,D3
+['demanda_real'],[1 2 3 4 5 6 7],[1 2 3 4 5 6 7],"{'learning_rate': 0.05, 'min_child_samples': 20, 'n_estimators': 100, 'num_leaves': 31}",1081.707901147246,1513.214571590403,0.8685013078375119,0.05,20.0,100.0,31.0,D2
+['demanda_real'],[1 2 3 4 5 6 7],[1 2 3 4 5 6 7],"{'learning_rate': 0.1, 'min_child_samples': 10, 'n_estimators': 50, 'num_leaves': 7}",1086.4256474678202,1569.5931329960902,0.8722891777838427,0.1,10.0,50.0,7.0,D1

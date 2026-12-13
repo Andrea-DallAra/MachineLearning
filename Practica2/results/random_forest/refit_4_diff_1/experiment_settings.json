@@ -1,0 +1,38 @@
+{
+    "algorithm": "RandomForestRegressor",
+    "skforecast_version": "0.18.0",
+    "forecasting_strategy": "direct_multivariate",
+    "steps": 7,
+    "test_size": 0.15,
+    "initial_train_size": 558,
+    "refit": 4,
+    "differentiation": 1,
+    "n_estimators": 100,
+    "max_features": 1.0,
+    "random_state": 123,
+    "param_grid": {
+        "max_depth": [
+            5,
+            10,
+            null
+        ],
+        "min_samples_leaf": [
+            3,
+            5
+        ]
+    },
+    "lags_grid": [
+        7,
+        14
+    ],
+    "selection_metric": "masked_mae",
+    "selected_configuration": "D4b",
+    "dataset_configurations": [
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "D4a",
+        "D4b"
+    ]
+}

@@ -1,4 +1,4 @@
 model,inputs per horizon,regressors,tuned hyperparameters,candidates searched,needs scaling,"fit time, 931 days (s)","predict time, 7 days (s)",fitted size (7 regressors),max |refit − saved| first fold (MW)
-Random Forest,29,7,3,72,False,4.472098667000068,0.024067856999977266,"224,930 tree nodes",0.0
-SVR,36,7,4,324,True,0.720693462999975,0.004133710000019164,"6,134 support vectors",3.2014213502407074e-10
-LightGBM,29,7,5,432,False,0.27484444899994287,0.008031101000028684,"18,200 tree nodes",0.0
+Random Forest,29,7,3,72,False,3.0483863000408746,0.01977210002951324,"224,930 tree nodes",0.0
+SVR,36,7,4,324,True,0.7165636999998242,0.003200500039383769,"6,134 support vectors",0.0
+LightGBM,29,7,5,432,False,0.23325749998912215,0.004151100001763552,"18,200 tree nodes",0.0
